@@ -1,0 +1,35 @@
+{
+  "name": "rakshadrive",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test:python": "PYTHONPATH=services/api:packages/engine-py:vehicle-profiles:services/ml python3 -m unittest discover -s packages/engine-py -p 'test_*.py' && PYTHONPATH=services/api:packages/engine-py:vehicle-profiles:services/ml python3 -m unittest discover -s vehicle-profiles -p 'test_*.py' && PYTHONPATH=services/api:packages/engine-py:vehicle-profiles:services/ml python3 -m unittest discover -s services/ml -p 'test_*.py' && PYTHONPATH=services/api:packages/engine-py:vehicle-profiles:services/ml python3 -m unittest discover -s services/api -p 'test_*.py'",
+    "test:engine-ts": "tsc --ignoreConfig --strict --module commonjs --target es2020 --types node --rootDir packages/engine-ts --outDir .test-build packages/engine-ts/readiness.ts packages/engine-ts/readiness.test.ts && node --test .test-build/readiness.test.js",
+    "test": "npm run test:python && npm run test:engine-ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/debayanCODES-1/SadakSaarthi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/debayanCODES-1/SadakSaarthi/issues"
+  },
+  "homepage": "https://github.com/debayanCODES-1/SadakSaarthi#readme",
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "typescript": "7.1.2"
+  }
+}

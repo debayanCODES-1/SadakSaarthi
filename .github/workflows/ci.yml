@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: services/api/requirements.txt
+      - run: npm ci
+      - run: python -m pip install -r services/api/requirements.txt
+      - run: python -m pip install -r services/ingest/requirements.txt
+      - run: npm test
+      - run: npm run build
+      - run: ./bin/rd-profile validate vehicle-profiles/sim-ice-125-v1.yaml
+      - run: docker compose config --quiet
+      - run: docker compose build rakshadrive api ingest
