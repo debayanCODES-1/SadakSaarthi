@@ -1,0 +1,25 @@
+[
+  {
+    "name": "weighted_measured_components",
+    "components": [
+      {"id":"front-brake","state":"OK","score":80,"coverage":1,"confidence":0.9,"safetyCritical":true,"essentialForRide":true,"weight":2,"reasons":[]},
+      {"id":"rear-tyre","state":"WATCH","score":60,"coverage":0.5,"confidence":0.6,"safetyCritical":false,"essentialForRide":false,"weight":1,"reasons":["simulated advisory"]}
+    ],
+    "expected": {"vhi":73.33,"coverage":0.833,"confidence":0.8,"readiness":"MONITOR","reasons":["A component is in WATCH state"],"component_count":2,"measured_component_count":2}
+  },
+  {
+    "name": "all_essential_inputs_unknown",
+    "components": [
+      {"id":"front-brake","state":"UNVERIFIED","score":0,"coverage":0,"confidence":0,"safetyCritical":true,"essentialForRide":true,"weight":1,"reasons":["no valid measurement"]}
+    ],
+    "expected": {"vhi":null,"coverage":0,"confidence":0,"readiness":"INSPECT_BEFORE_RIDING","reasons":["An essential ride check is UNVERIFIED or incomplete"],"component_count":1,"measured_component_count":0}
+  },
+  {
+    "name": "critical_fault_is_not_averaged_away",
+    "components": [
+      {"id":"front-brake","state":"CRITICAL","score":20,"coverage":1,"confidence":0.7,"safetyCritical":true,"essentialForRide":true,"weight":1,"reasons":["simulated critical fault"]},
+      {"id":"rear-tyre","state":"UNVERIFIED","score":0,"coverage":0,"confidence":0,"safetyCritical":true,"essentialForRide":true,"weight":1,"reasons":["missing measurement"]}
+    ],
+    "expected": {"vhi":20,"coverage":0.5,"confidence":0.7,"readiness":"DO_NOT_RIDE_PENDING_INSPECTION","reasons":["A safety-critical component is CRITICAL"],"component_count":2,"measured_component_count":1}
+  }
+]

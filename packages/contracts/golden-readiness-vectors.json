@@ -1,0 +1,5 @@
+[
+  {"name":"critical_overrides_watch","components":[{"state":"WATCH","safetyCritical":false,"essentialForRide":false},{"state":"CRITICAL","safetyCritical":true,"essentialForRide":true}],"readiness":"DO_NOT_RIDE_PENDING_INSPECTION"},
+  {"name":"unverified_essential","components":[{"state":"UNVERIFIED","safetyCritical":false,"essentialForRide":true}],"readiness":"INSPECT_BEFORE_RIDING"},
+  {"name":"healthy","components":[{"state":"OK","safetyCritical":true,"essentialForRide":true}],"readiness":"READY"}
+]

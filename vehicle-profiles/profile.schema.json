@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RakshaDrive vehicle profile",
+  "type": "object",
+  "required": ["profile_id", "demo", "class", "signals", "components"],
+  "properties": {
+    "profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"},
+    "demo": {"type": "boolean"},
+    "class": {"enum": ["ICE_2W", "EV_2W", "ICE_4W", "EV_4W"]},
+    "simulated": {"type": "boolean"},
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["canonical", "source"],
+        "properties": {
+          "canonical": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_]*)+$"},
+          "source": {"type": "object", "required": ["type"], "properties": {"type": {"type": "string"}}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "components": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["criticality", "essential_for_ride", "inputs", "thresholds"],
+        "properties": {
+          "criticality": {"enum": ["safety_critical", "non_safety"]},
+          "essential_for_ride": {"type": "boolean"},
+          "inputs": {"type": "array", "items": {"type": "string"}},
+          "thresholds": {"type": "object", "minProperties": 1}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

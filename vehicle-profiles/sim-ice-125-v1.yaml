@@ -1,0 +1,22 @@
+profile_id: sim-ice-125-v1
+demo: true
+class: ICE_2W
+simulated: true
+signals:
+  - canonical: tyre.front.pressure_kpa
+    source: {type: ble_tpms, role: front}
+  - canonical: tyre.rear.pressure_kpa
+    source: {type: ble_tpms, role: rear}
+  - canonical: brake.front.pad_thickness_mm
+    source: {type: ble_node, role: brake_front}
+  - canonical: battery12v.voltage_v
+    source: {type: can, role: 12v_rail}
+components:
+  brake_front:
+    criticality: safety_critical
+    essential_for_ride: true
+    inputs: [brake.front.pad_thickness_mm]
+    thresholds:
+      warn_mm: TODO_FROM_OEM_MANUAL
+      critical_mm: TODO_FROM_OEM_MANUAL
+    validity_window_s: 86400

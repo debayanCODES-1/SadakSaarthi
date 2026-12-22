@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rakshadrive/signal-envelope.schema.json",
+  "title": "RakshaDrive canonical signal envelope",
+  "type": "object",
+  "required": ["schema","vehicle_id","gateway_id","boot_id","seq","ts_utc","ts_mono_ms","signal","value","unit","source","quality","sensor_id","calib_version"],
+  "properties": {
+    "schema": {"const": 1},
+    "vehicle_id": {"type":"string","format":"uuid"},
+    "gateway_id": {"type":"string","minLength":1},
+    "boot_id": {"type":"integer","minimum":0},
+    "seq": {"type":"integer","minimum":0},
+    "ts_utc": {"type":"string","format":"date-time"},
+    "ts_mono_ms": {"type":"integer","minimum":0},
+    "signal": {"type":"string","pattern":"^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_]*)+$"},
+    "value": {},
+    "unit": {"type":"string","minLength":1},
+    "source": {"type":"string","enum":["can","obd","ble_tpms","ble_node","phone","manual","bms","vcan","mqtt"]},
+    "quality": {"type":"string","enum":["good","degraded","stale","invalid"]},
+    "sensor_id": {"type":"string","minLength":1},
+    "calib_version": {"type":"integer","minimum":0}
+  },
+  "additionalProperties": false
+}
